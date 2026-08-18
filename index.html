@@ -1,9 +1,14 @@
-<!DOCTYPE html> 
-<html lang="fa" dir="rtl">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" id="main-html">
 <head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='72' font-family='Arial, sans-serif' font-size='80' font-weight='bold' fill='%232ecc71' text-anchor='middle' dominant-baseline='middle'>a</text></svg>">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مقاله‌ای درباره درستی نگارش «Mahdi» برای اسم مهدی</title>
+    <title>مهدی؛ Mahdi یا Mehdi؟</title>
+    
+    <!-- Favicon با حرف a -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
     <style>
         /* ===== CSS Variables ===== */
         :root {
@@ -24,6 +29,8 @@
             --toggle-bg: #e0d6c8;
             --toggle-dot: #ffffff;
             --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --btn-bg: #e8e0d6;
+            --btn-text: #2c3e50;
         }
 
         [data-theme="dark"] {
@@ -43,6 +50,8 @@
             --code-bg: #161622;
             --toggle-bg: #3a3a52;
             --toggle-dot: #e8e4f0;
+            --btn-bg: #2a2a3e;
+            --btn-text: #e8e4f0;
         }
 
         /* ===== Reset & Base ===== */
@@ -62,7 +71,6 @@
             min-height: 100vh;
         }
 
-        /* ===== Container ===== */
         .container {
             max-width: 900px;
             margin: 0 auto;
@@ -93,27 +101,52 @@
             letter-spacing: -0.3px;
         }
 
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ===== Language Switcher ===== */
+        .lang-btn {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: inherit;
+            letter-spacing: 0.3px;
+        }
+
+        .lang-btn:hover {
+            opacity: 0.8;
+            transform: scale(0.97);
+        }
+
+        .lang-btn.active {
+            background-color: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
         /* ===== Theme Toggle ===== */
         .theme-toggle {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.5rem;
             cursor: pointer;
             user-select: none;
         }
 
-        .theme-toggle-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 500;
-            letter-spacing: 0.3px;
-        }
-
         .toggle-switch {
-            width: 52px;
-            height: 28px;
+            width: 46px;
+            height: 24px;
             background-color: var(--toggle-bg);
-            border-radius: 14px;
+            border-radius: 12px;
             position: relative;
             transition: background-color var(--transition);
             flex-shrink: 0;
@@ -124,10 +157,10 @@
         .toggle-switch::after {
             content: '';
             position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 22px;
-            height: 22px;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
             background-color: var(--toggle-dot);
             border-radius: 50%;
             transition: transform var(--transition), background-color var(--transition);
@@ -135,12 +168,21 @@
         }
 
         [data-theme="dark"] .toggle-switch::after {
-            transform: translateX(24px);
+            transform: translateX(22px);
         }
 
         .toggle-icon {
-            font-size: 1.1rem;
+            font-size: 1rem;
             line-height: 1;
+        }
+
+        /* ===== Content Visibility ===== */
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
         }
 
         /* ===== Typography ===== */
@@ -160,6 +202,13 @@
             font-style: italic;
             border-right: 4px solid var(--accent);
             padding-right: 1.2rem;
+        }
+
+        [dir="ltr"] .subtitle {
+            border-right: none;
+            border-left: 4px solid var(--accent);
+            padding-right: 0;
+            padding-left: 1.2rem;
         }
 
         h2 {
@@ -185,28 +234,6 @@
             color: var(--text-secondary);
         }
 
-        /* ===== Language Divider ===== */
-        .lang-divider {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin: 3rem 0 2.5rem;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .lang-divider::before,
-        .lang-divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--divider);
-        }
-
-        /* ===== Code / Highlight ===== */
         .highlight {
             background-color: var(--code-bg);
             padding: 0.1rem 0.6rem;
@@ -229,7 +256,6 @@
             transition: background-color var(--transition);
         }
 
-        /* ===== Lists ===== */
         ul {
             margin: 1rem 0 1.5rem 1.5rem;
             color: var(--text-secondary);
@@ -244,7 +270,6 @@
             color: var(--accent);
         }
 
-        /* ===== Blockquote ===== */
         blockquote {
             border-right: 4px solid var(--accent);
             padding: 0.8rem 1.5rem;
@@ -254,6 +279,12 @@
             font-style: italic;
             color: var(--text-secondary);
             transition: background-color var(--transition);
+        }
+
+        [dir="ltr"] blockquote {
+            border-right: none;
+            border-left: 4px solid var(--accent);
+            border-radius: 12px 0 0 12px;
         }
 
         /* ===== Responsive ===== */
@@ -275,14 +306,17 @@
                 flex-direction: column;
                 align-items: flex-start;
             }
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
             .header-title {
                 font-size: 1.1rem;
             }
         }
 
-        /* ===== Print ===== */
         @media print {
-            .theme-toggle {
+            .header-controls {
                 display: none;
             }
             body {
@@ -303,113 +337,117 @@
     <!-- ===== HEADER ===== -->
     <div class="header">
         <span class="header-title">✦ نام‌نامه</span>
-        <div class="theme-toggle" onclick="toggleTheme()">
-            <span class="toggle-icon" id="themeIcon">☀️</span>
-            <span class="theme-toggle-label" id="themeLabel">روشن</span>
-            <button class="toggle-switch" id="toggleSwitch" aria-label="تغییر تم"></button>
+        <div class="header-controls">
+            <!-- دکمه‌های انتخاب زبان -->
+            <button class="lang-btn active" id="faLangBtn" onclick="setLanguage('fa')">فارسی</button>
+            <button class="lang-btn" id="enLangBtn" onclick="setLanguage('en')">English</button>
+            
+            <!-- دکمه دارک‌مود -->
+            <div class="theme-toggle" onclick="toggleTheme()">
+                <span class="toggle-icon" id="themeIcon">☀️</span>
+                <button class="toggle-switch" id="toggleSwitch" aria-label="تغییر تم"></button>
+            </div>
         </div>
     </div>
 
-    <!-- ===== TITLE ===== -->
-    <h1>مهدی؛ Mahdi یا Mehdi؟</h1>
-    <div class="subtitle">مقاله‌ای درباره درستی نگارش لاتین اسم «مهدی» در زبان فارسی</div>
+    <!-- ===== محتوای فارسی ===== -->
+    <div id="fa-content" class="lang-content active" dir="rtl" lang="fa">
+        <h1>مهدی؛ Mahdi یا Mehdi؟</h1>
+        <div class="subtitle">مقاله‌ای درباره درستی نگارش لاتین اسم «مهدی» در زبان فارسی</div>
 
-    <!-- ===== PERSIAN SECTION ===== -->
-    <h2>نوشتار فارسی</h2>
+        <h3>چرا نگارش «Mahdi» درست است و «Mehdi» نادرست؟</h3>
 
-    <h3>چرا نگارش «Mahdi» درست است و «Mehdi» نادرست؟</h3>
+        <h4>مقدمه</h4>
+        <p>یکی از پرسش‌های رایج در زمینه نگارش لاتین اسامی فارسی، نحوه‌ی صحیح نوشتن اسم «مهدی» با حروف لاتین است. آیا باید آن را به صورت <span class="highlight">Mahdi</span> نوشت یا <span class="highlight">Mehdi</span>؟ در این مقاله به طور کامل به این پرسش پاسخ می‌دهیم و نشان می‌دهیم که چرا نگارش <span class="highlight-strong">«Mahdi»</span> صحیح و <span class="highlight">«Mehdi»</span> نادرست است.</p>
 
-    <h4>مقدمه</h4>
-    <p>یکی از پرسش‌های رایج در زمینه نگارش لاتین اسامی فارسی، نحوه‌ی صحیح نوشتن اسم «مهدی» با حروف لاتین است. آیا باید آن را به صورت <span class="highlight">Mahdi</span> نوشت یا <span class="highlight">Mehdi</span>؟ در این مقاله به طور کامل به این پرسش پاسخ می‌دهیم و نشان می‌دهیم که چرا نگارش <span class="highlight-strong">«Mahdi»</span> صحیح و <span class="highlight">«Mehdi»</span> نادرست است.</p>
+        <h4>۱. ریشه‌شناسی و تلفظ صحیح در زبان عربی</h4>
+        <p>اسم «مهدی» ریشه‌ای عربی دارد و از ریشه‌ی «هَدَی یَهدِی» به معنای «هدایت کردن» گرفته شده است. این واژه در اصل «مَهْدُوی» بوده و با تغییراتی که در آن صورت گرفته به «مَهدِیّ» تبدیل شده است.</p>
+        <p>واژه «مَهدیّ» (به فتح میم) در لغت، اسم مفعول از این ریشه است و به معنای <strong>«هدایت‌شده»</strong> می‌باشد. در زبان عربی، حرف اول این کلمه یعنی «میم» با <strong>فتحه</strong> (ـَ) تلفظ می‌شود که صدای <strong>«َ a»</strong> را در زبان انگلیسی نشان می‌دهد. بنابراین تلفظ صحیح عربی آن <strong>«مَهدی»</strong> با صدای «َ» (a) است، نه «مِهدی» با صدای «ِ» (e).</p>
 
-    <h4>۱. ریشه‌شناسی و تلفظ صحیح در زبان عربی</h4>
-    <p>اسم «مهدی» ریشه‌ای عربی دارد و از ریشه‌ی «هَدَی یَهدِی» به معنای «هدایت کردن» گرفته شده است. این واژه در اصل «مَهْدُوی» بوده و با تغییراتی که در آن صورت گرفته به «مَهدِیّ» تبدیل شده است[reference:22].</p>
-    <p>واژه «مَهدیّ» (به فتح میم) در لغت، اسم مفعول از این ریشه است و به معنای <strong>«هدایت‌شده»</strong> می‌باشد[reference:23]. در زبان عربی، حرف اول این کلمه یعنی «میم» با <strong>فتحه</strong> (ـَ) تلفظ می‌شود که صدای <strong>«َ a»</strong> را در زبان انگلیسی نشان می‌دهد. بنابراین تلفظ صحیح عربی آن <strong>«مَهدی»</strong> با صدای «َ» (a) است، نه «مِهدی» با صدای «ِ» (e)[reference:24].</p>
+        <h4>۲. اصل آوانویسی (Transliteration) از عربی به لاتین</h4>
+        <p>در سیستم‌های استاندارد آوانویسی زبان عربی به لاتین، حرف «فتحه» که صدای «َ» را نشان می‌دهد، معمولاً با حرف <strong>«a»</strong> نمایش داده می‌شود. از آنجا که اسم مهدی در اصل عربی دارای فتحه بر روی حرف میم است، نگارش صحیح آن <span class="highlight-strong">«Mahdi»</span> خواهد بود.</p>
+        <p>در مقابل، حرف «کسره» که صدای «ِ» را نشان می‌دهد، با حرف <strong>«e»</strong> یا <strong>«i»</strong> نمایش داده می‌شود. بنابراین اگر اسم را به صورت «Mehdi» بنویسیم، در واقع تلفظی با کسره (مِهدی) را القا می‌کنیم که از نظر ریشه‌شناسی و قواعد زبان عربی <strong>نادرست</strong> است.</p>
 
-    <h4>۲. اصل آوانویسی (Transliteration) از عربی به لاتین</h4>
-    <p>در سیستم‌های استاندارد آوانویسی زبان عربی به لاتین، حرف «فتحه» که صدای «َ» را نشان می‌دهد، معمولاً با حرف <strong>«a»</strong> نمایش داده می‌شود. از آنجا که اسم مهدی در اصل عربی دارای فتحه بر روی حرف میم است، نگارش صحیح آن <span class="highlight-strong">«Mahdi»</span> خواهد بود.</p>
-    <p>در مقابل، حرف «کسره» که صدای «ِ» را نشان می‌دهد، با حرف <strong>«e»</strong> یا <strong>«i»</strong> نمایش داده می‌شود. بنابراین اگر اسم را به صورت «Mehdi» بنویسیم، در واقع تلفظی با کسره (مِهدی) را القا می‌کنیم که از نظر ریشه‌شناسی و قواعد زبان عربی <strong>نادرست</strong> است[reference:25].</p>
+        <h4>۳. تلفظ در زبان فارسی</h4>
+        <p>در زبان فارسی نیز تلفظ صحیح این اسم، <strong>«مَهدی»</strong> با صدای «َ» (فتحه) است. با این حال، در میان برخی از فارسی‌زبانان، به ویژه در لهجه‌های غیررسمی یا محاوره‌ای، گاهی این اسم به صورت «مِهدی» با صدای «ِ» (کسره) تلفظ می‌شود. این تغییر تلفظ، یک <strong>انحراف زبانی</strong> محسوب می‌شود و ریشه در تغییرات آوایی غیراصولی دارد.</p>
+        <p>به بیان دقیق‌تر، در فارسی، تغییر صدای «َ» به «ِ» قبل از حرف «ه» در برخی واژه‌ها دیده می‌شود که ناشی از <strong>تغییرات گویشی</strong> یا <strong>عدم آشنایی با تلفظ اصیل</strong> واژه است. اما این تغییر، تلفظ صحیح واژه را تغییر نمی‌دهد و «مَهدی» همچنان تلفظ معیار و صحیح به شمار می‌رود.</p>
 
-    <h4>۳. تلفظ در زبان فارسی</h4>
-    <p>در زبان فارسی نیز تلفظ صحیح این اسم، <strong>«مَهدی»</strong> با صدای «َ» (فتحه) است. با این حال، در میان برخی از فارسی‌زبانان، به ویژه در لهجه‌های غیررسمی یا محاوره‌ای، گاهی این اسم به صورت «مِهدی» با صدای «ِ» (کسره) تلفظ می‌شود. این تغییر تلفظ، یک <strong>انحراف زبانی</strong> محسوب می‌شود و ریشه در تغییرات آوایی غیراصولی دارد[reference:26][reference:27].</p>
-    <p>به بیان دقیق‌تر، در فارسی، تغییر صدای «َ» به «ِ» قبل از حرف «ه» در برخی واژه‌ها دیده می‌شود که ناشی از <strong>تغییرات گویشی</strong> یا <strong>عدم آشنایی با تلفظ اصیل</strong> واژه است[reference:28]. اما این تغییر، تلفظ صحیح واژه را تغییر نمی‌دهد و «مَهدی» همچنان تلفظ معیار و صحیح به شمار می‌رود.</p>
+        <h4>۴. شواهد از منابع معتبر</h4>
+        <ul>
+            <li><strong>فرهنگ‌های معتبر فارسی</strong> مانند دیکشنری آبادیس، تلفظ این اسم را به صورت <span class="highlight">«mahdi»</span> ثبت کرده‌اند.</li>
+            <li><strong>وب‌سایت‌های آموزشی</strong> که به ترجمه و نگارش اسامی فارسی به انگلیسی می‌پردازند، همگی <span class="highlight">«Mahdi»</span> را به عنوان نگارش صحیح معرفی کرده‌اند.</li>
+            <li><strong>ویکی‌پدیا</strong> نیز «Mehdi» را صرفاً یک «گونه‌ی نوشتاری جایگزین» (variant alternative transliteration) معرفی کرده است، نه نگارش اصلی و صحیح.</li>
+            <li>در منابع دینی و اسلامی، تلفظ صحیح نام امام زمان (عج) همواره <strong>«مَهدی»</strong> با فتحه ذکر شده است.</li>
+        </ul>
 
-    <h4>۴. شواهد از منابع معتبر</h4>
-    <ul>
-        <li><strong>فرهنگ‌های معتبر فارسی</strong> مانند دیکشنری آبادیس، تلفظ این اسم را به صورت <span class="highlight">«mahdi»</span> ثبت کرده‌اند[reference:29].</li>
-        <li><strong>وب‌سایت‌های آموزشی</strong> که به ترجمه و نگارش اسامی فارسی به انگلیسی می‌پردازند، همگی <span class="highlight">«Mahdi»</span> را به عنوان نگارش صحیح معرفی کرده‌اند[reference:30].</li>
-        <li><strong>ویکی‌پدیا</strong> نیز «Mehdi» را صرفاً یک «گونه‌ی نوشتاری جایگزین» (variant alternative transliteration) معرفی کرده است، نه نگارش اصلی و صحیح[reference:31].</li>
-        <li>در منابع دینی و اسلامی، تلفظ صحیح نام امام زمان (عج) همواره <strong>«مَهدی»</strong> با فتحه ذکر شده است[reference:32].</li>
-    </ul>
+        <h4>۵. استدلال نهایی</h4>
+        <p>با توجه به موارد فوق، دلایل زیر ثابت می‌کند که نگارش <span class="highlight-strong">«Mahdi»</span> درست است:</p>
+        <ul>
+            <li><strong>ریشه‌شناسی</strong>: اسم از ریشه‌ی عربی «هَدی» با فتحه بر میم است.</li>
+            <li><strong>قواعد آوانویسی</strong>: فتحه در زبان عربی معادل حرف «a» در لاتین است.</li>
+            <li><strong>تلفظ معیار فارسی</strong>: تلفظ صحیح در فارسی «مَهدی» با صدای «َ» است.</li>
+            <li><strong>منابع معتبر</strong>: تمام فرهنگ‌ها و مراجع معتبر، «Mahdi» را به عنوان نگارش صحیح تأیید کرده‌اند.</li>
+            <li><strong>تمایز معنایی</strong>: نگارش «Mehdi» می‌تواند به تلفظ نادرست «مِهدی» دامن بزند که از نظر لغوی صحیح نیست.</li>
+        </ul>
 
-    <h4>۵. استدلال نهایی</h4>
-    <p>با توجه به موارد فوق، دلایل زیر ثابت می‌کند که نگارش <span class="highlight-strong">«Mahdi»</span> درست است:</p>
-    <ul>
-        <li><strong>ریشه‌شناسی</strong>: اسم از ریشه‌ی عربی «هَدی» با فتحه بر میم است.</li>
-        <li><strong>قواعد آوانویسی</strong>: فتحه در زبان عربی معادل حرف «a» در لاتین است.</li>
-        <li><strong>تلفظ معیار فارسی</strong>: تلفظ صحیح در فارسی «مَهدی» با صدای «َ» است.</li>
-        <li><strong>منابع معتبر</strong>: تمام فرهنگ‌ها و مراجع معتبر، «Mahdi» را به عنوان نگارش صحیح تأیید کرده‌اند.</li>
-        <li><strong>تمایز معنایی</strong>: نگارش «Mehdi» می‌تواند به تلفظ نادرست «مِهدی» دامن بزند که از نظر لغوی صحیح نیست.</li>
-    </ul>
+        <h4>۶. نتیجه‌گیری</h4>
+        <p>نگارش صحیح اسم «مهدی» در زبان فارسی با حروف لاتین، <span class="highlight-strong">«Mahdi»</span> است. نگارش «Mehdi» اگرچه در برخی متون و میان برخی افراد رایج شده است، اما از نظر ریشه‌شناسی، قواعد آوانویسی و تلفظ معیار، <strong>نادرست</strong> محسوب می‌شود. توصیه می‌شود که در مکاتبات رسمی، مدارک هویتی، و هر جای دیگری که نیاز به نگارش لاتین این اسم است، حتماً از <span class="highlight-strong">«Mahdi»</span> استفاده شود.</p>
+    </div>
 
-    <h4>۶. نتیجه‌گیری</h4>
-    <p>نگارش صحیح اسم «مهدی» در زبان فارسی با حروف لاتین، <span class="highlight-strong">«Mahdi»</span> است. نگارش «Mehdi» اگرچه در برخی متون و میان برخی افراد رایج شده است، اما از نظر ریشه‌شناسی، قواعد آوانویسی و تلفظ معیار، <strong>نادرست</strong> محسوب می‌شود. توصیه می‌شود که در مکاتبات رسمی، مدارک هویتی، و هر جای دیگری که نیاز به نگارش لاتین این اسم است، حتماً از <span class="highlight-strong">«Mahdi»</span> استفاده شود.</p>
+    <!-- ===== محتوای انگلیسی ===== -->
+    <div id="en-content" class="lang-content" dir="ltr" lang="en">
+        <h1>Mahdi or Mehdi?</h1>
+        <div class="subtitle">An Article on the Correct Latin Spelling of the Name "مهدی" in Persian</div>
 
-    <!-- ===== DIVIDER ===== -->
-    <div class="lang-divider">✦ English ✦</div>
+        <h3>Why "Mahdi" Is Correct and "Mehdi" Is Incorrect</h3>
 
-    <!-- ===== ENGLISH SECTION ===== -->
-    <h2>English Article</h2>
+        <h4>Introduction</h4>
+        <p>One of the common questions regarding the Latin transliteration of Persian names is the correct way to write the name "مهدی" in English letters. Should it be written as <span class="highlight">Mahdi</span> or <span class="highlight">Mehdi</span>? In this article, we will thoroughly answer this question and demonstrate why <span class="highlight-strong">"Mahdi"</span> is correct and <span class="highlight">"Mehdi"</span> is incorrect.</p>
 
-    <h3>Why "Mahdi" Is the Correct Spelling and "Mehdi" Is Incorrect</h3>
+        <h4>1. Etymology and Correct Pronunciation in Arabic</h4>
+        <p>The name "مهدی" has Arabic origins and is derived from the root "هَدَی یَهدِی" (hadā yahdī), meaning "to guide." The word was originally "مَهْدُوی" and underwent changes to become "مَهدِیّ".</p>
+        <p>The word "مَهدیّ" (with a <em>fatḥa</em> on the <em>mīm</em>) is a passive participle from this root, meaning <strong>"the guided one"</strong>. In Arabic, the first letter of this word—the <em>mīm</em>—is pronounced with a <strong>fatḥa</strong> (ـَ), which produces an <strong>"a"</strong> sound in English. Therefore, the correct Arabic pronunciation is <strong>"Mahdi"</strong> with an "a" sound, not "Mehdi" with an "e" sound.</p>
 
-    <h4>Introduction</h4>
-    <p>One of the common questions regarding the Latin transliteration of Persian names is the correct way to write the name "مهدی" in English letters. Should it be written as <span class="highlight">Mahdi</span> or <span class="highlight">Mehdi</span>? In this article, we will thoroughly answer this question and demonstrate why <span class="highlight-strong">"Mahdi"</span> is correct and <span class="highlight">"Mehdi"</span> is incorrect.</p>
+        <h4>2. The Principle of Transliteration from Arabic to Latin</h4>
+        <p>In standard transliteration systems for Arabic to Latin script, the <em>fatḥa</em> (which represents the "َ" sound) is typically represented by the letter <strong>"a"</strong>. Since the name "مهدی" has a <em>fatḥa</em> on the <em>mīm</em> in its original Arabic form, the correct transliteration is <span class="highlight-strong">"Mahdi"</span>.</p>
+        <p>Conversely, the <em>kasra</em> (which represents the "ِ" sound) is represented by the letter <strong>"e"</strong> or <strong>"i"</strong>. Therefore, writing the name as "Mehdi" would imply a pronunciation with a <em>kasra</em> (مِهدی), which is <strong>etymologically and grammatically incorrect</strong> in Arabic.</p>
 
-    <h4>1. Etymology and Correct Pronunciation in Arabic</h4>
-    <p>The name "مهدی" has Arabic origins and is derived from the root "هَدَی یَهدِی" (hadā yahdī), meaning "to guide." The word was originally "مَهْدُوی" and underwent changes to become "مَهدِیّ"[reference:33].</p>
-    <p>The word "مَهدیّ" (with a <em>fatḥa</em> on the <em>mīm</em>) is a passive participle from this root, meaning <strong>"the guided one"</strong>[reference:34]. In Arabic, the first letter of this word—the <em>mīm</em>—is pronounced with a <strong>fatḥa</strong> (ـَ), which produces an <strong>"a"</strong> sound in English. Therefore, the correct Arabic pronunciation is <strong>"Mahdi"</strong> with an "a" sound, not "Mehdi" with an "e" sound[reference:35].</p>
+        <h4>3. Pronunciation in Persian</h4>
+        <p>In Persian as well, the correct pronunciation of this name is <strong>"Mahdi"</strong> with an "a" sound (فتحه). However, among some Persian speakers—particularly in informal or colloquial dialects—the name is sometimes pronounced as "Mehdi" with an "e" sound (کسره). This pronunciation shift is a <strong>linguistic deviation</strong> and stems from non-standard phonetic changes.</p>
+        <p>More precisely, in Persian, the change from the "a" sound to the "e" sound before the letter "h" can be observed in some words, resulting from <strong>dialectal variations</strong> or <strong>lack of familiarity</strong> with the original pronunciation of the word. However, this change does not alter the correct pronunciation, and "Mahdi" remains the standard and correct form.</p>
 
-    <h4>2. The Principle of Transliteration from Arabic to Latin</h4>
-    <p>In standard transliteration systems for Arabic to Latin script, the <em>fatḥa</em> (which represents the "َ" sound) is typically represented by the letter <strong>"a"</strong>. Since the name "مهدی" has a <em>fatḥa</em> on the <em>mīm</em> in its original Arabic form, the correct transliteration is <span class="highlight-strong">"Mahdi"</span>.</p>
-    <p>Conversely, the <em>kasra</em> (which represents the "ِ" sound) is represented by the letter <strong>"e"</strong> or <strong>"i"</strong>. Therefore, writing the name as "Mehdi" would imply a pronunciation with a <em>kasra</em> (مِهدی), which is <strong>etymologically and grammatically incorrect</strong> in Arabic[reference:36].</p>
+        <h4>4. Evidence from Authoritative Sources</h4>
+        <ul>
+            <li><strong>Reputable Persian dictionaries</strong>, such as Abadis, record the pronunciation of this name as <span class="highlight">"mahdi"</span>.</li>
+            <li><strong>Educational websites</strong> that deal with translating and writing Persian names into English all introduce <span class="highlight">"Mahdi"</span> as the correct spelling.</li>
+            <li><strong>Wikipedia</strong> describes "Mehdi" merely as a "variant alternative transliteration," not the original and correct spelling.</li>
+            <li>In religious and Islamic sources, the correct pronunciation of the name of the twelfth Imam (may God hasten his reappearance) is consistently mentioned as <strong>"مَهدی"</strong> with a <em>fatḥa</em>.</li>
+        </ul>
 
-    <h4>3. Pronunciation in Persian</h4>
-    <p>In Persian as well, the correct pronunciation of this name is <strong>"Mahdi"</strong> with an "a" sound (فتحه). However, among some Persian speakers—particularly in informal or colloquial dialects—the name is sometimes pronounced as "Mehdi" with an "e" sound (کسره). This pronunciation shift is a <strong>linguistic deviation</strong> and stems from non-standard phonetic changes[reference:37][reference:38].</p>
-    <p>More precisely, in Persian, the change from the "a" sound to the "e" sound before the letter "h" can be observed in some words, resulting from <strong>dialectal variations</strong> or <strong>lack of familiarity</strong> with the original pronunciation of the word[reference:39]. However, this change does not alter the correct pronunciation, and "Mahdi" remains the standard and correct form.</p>
+        <h4>5. Final Argument</h4>
+        <p>Based on the above, the following reasons prove that <span class="highlight-strong">"Mahdi"</span> is the correct spelling:</p>
+        <ul>
+            <li><strong>Etymology</strong>: The name derives from the Arabic root "هَدی" with a <em>fatḥa</em> on the <em>mīm</em>.</li>
+            <li><strong>Transliteration rules</strong>: The <em>fatḥa</em> in Arabic corresponds to the letter "a" in Latin script.</li>
+            <li><strong>Standard Persian pronunciation</strong>: The correct pronunciation in Persian is "مَهدی" with an "a" sound.</li>
+            <li><strong>Authoritative sources</strong>: All reputable dictionaries and references confirm "Mahdi" as the correct spelling.</li>
+            <li><strong>Semantic distinction</strong>: Writing "Mehdi" may promote the incorrect pronunciation "مِهدی," which is linguistically invalid.</li>
+        </ul>
 
-    <h4>4. Evidence from Authoritative Sources</h4>
-    <ul>
-        <li><strong>Reputable Persian dictionaries</strong>, such as Abadis, record the pronunciation of this name as <span class="highlight">"mahdi"</span>[reference:40].</li>
-        <li><strong>Educational websites</strong> that deal with translating and writing Persian names into English all introduce <span class="highlight">"Mahdi"</span> as the correct spelling[reference:41].</li>
-        <li><strong>Wikipedia</strong> describes "Mehdi" merely as a "variant alternative transliteration," not the original and correct spelling[reference:42].</li>
-        <li>In religious and Islamic sources, the correct pronunciation of the name of the twelfth Imam (may God hasten his reappearance) is consistently mentioned as <strong>"مَهدی"</strong> with a <em>fatḥa</em>[reference:43].</li>
-    </ul>
-
-    <h4>5. Final Argument</h4>
-    <p>Based on the above, the following reasons prove that <span class="highlight-strong">"Mahdi"</span> is the correct spelling:</p>
-    <ul>
-        <li><strong>Etymology</strong>: The name derives from the Arabic root "هَدی" with a <em>fatḥa</em> on the <em>mīm</em>.</li>
-        <li><strong>Transliteration rules</strong>: The <em>fatḥa</em> in Arabic corresponds to the letter "a" in Latin script.</li>
-        <li><strong>Standard Persian pronunciation</strong>: The correct pronunciation in Persian is "مَهدی" with an "a" sound.</li>
-        <li><strong>Authoritative sources</strong>: All reputable dictionaries and references confirm "Mahdi" as the correct spelling.</li>
-        <li><strong>Semantic distinction</strong>: Writing "Mehdi" may promote the incorrect pronunciation "مِهدی," which is linguistically invalid.</li>
-    </ul>
-
-    <h4>6. Conclusion</h4>
-    <p>The correct spelling of the name "مهدی" in Persian using Latin letters is <span class="highlight-strong">"Mahdi"</span>. Although the spelling "Mehdi" has become common in some texts and among some people, it is <strong>incorrect</strong> from the perspectives of etymology, transliteration rules, and standard pronunciation. It is recommended that in official correspondence, identity documents, and anywhere else where the Latin spelling of this name is required, <span class="highlight-strong">"Mahdi"</span> should be used without exception.</p>
+        <h4>6. Conclusion</h4>
+        <p>The correct spelling of the name "مهدی" in Persian using Latin letters is <span class="highlight-strong">"Mahdi"</span>. Although the spelling "Mehdi" has become common in some texts and among some people, it is <strong>incorrect</strong> from the perspectives of etymology, transliteration rules, and standard pronunciation. It is recommended that in official correspondence, identity documents, and anywhere else where the Latin spelling of this name is required, <span class="highlight-strong">"Mahdi"</span> should be used without exception.</p>
+    </div>
 
 </div>
 
 <!-- ===== JAVASCRIPT ===== -->
 <script>
     (function() {
+        // ===== Theme Toggle =====
         const toggleSwitch = document.getElementById('toggleSwitch');
         const themeIcon = document.getElementById('themeIcon');
-        const themeLabel = document.getElementById('themeLabel');
         const html = document.documentElement;
 
-        // Get stored theme or system preference
         const getPreferredTheme = () => {
             const stored = localStorage.getItem('theme');
             if (stored) return stored;
@@ -419,33 +457,64 @@
         const setTheme = (theme) => {
             html.setAttribute('data-theme', theme);
             localStorage.setItem('theme', theme);
-            if (theme === 'dark') {
-                themeIcon.textContent = '🌙';
-                themeLabel.textContent = 'تاریک';
-            } else {
-                themeIcon.textContent = '☀️';
-                themeLabel.textContent = 'روشن';
-            }
+            themeIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
         };
 
-        const toggleTheme = () => {
+        window.toggleTheme = function() {
             const current = html.getAttribute('data-theme') || 'light';
             setTheme(current === 'dark' ? 'light' : 'dark');
         };
 
-        // Expose toggle globally for inline onclick
-        window.toggleTheme = toggleTheme;
-
-        // Initialize
         const initialTheme = getPreferredTheme();
         setTheme(initialTheme);
 
-        // Listen for system theme changes
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
             if (!localStorage.getItem('theme')) {
                 setTheme(e.matches ? 'dark' : 'light');
             }
         });
+
+        // ===== Language Switcher =====
+        const faContent = document.getElementById('fa-content');
+        const enContent = document.getElementById('en-content');
+        const faBtn = document.getElementById('faLangBtn');
+        const enBtn = document.getElementById('enLangBtn');
+        const mainHtml = document.getElementById('main-html');
+
+        // Set initial active state
+        faBtn.classList.add('active');
+        enBtn.classList.remove('active');
+
+        window.setLanguage = function(lang) {
+            // Hide both
+            faContent.classList.remove('active');
+            enContent.classList.remove('active');
+            
+            // Remove active class from both buttons
+            faBtn.classList.remove('active');
+            enBtn.classList.remove('active');
+
+            if (lang === 'fa') {
+                faContent.classList.add('active');
+                faBtn.classList.add('active');
+                mainHtml.setAttribute('dir', 'rtl');
+                mainHtml.setAttribute('lang', 'fa');
+                document.title = 'مهدی؛ Mahdi یا Mehdi؟';
+            } else {
+                enContent.classList.add('active');
+                enBtn.classList.add('active');
+                mainHtml.setAttribute('dir', 'ltr');
+                mainHtml.setAttribute('lang', 'en');
+                document.title = 'Mahdi or Mehdi?';
+            }
+
+            // Save preference
+            localStorage.setItem('preferredLang', lang);
+        };
+
+        // Restore language preference
+        const savedLang = localStorage.getItem('preferredLang') || 'fa';
+        setLanguage(savedLang);
     })();
 </script>
 
